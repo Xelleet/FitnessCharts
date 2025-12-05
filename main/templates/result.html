@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Результаты анализа</title>
+</head>
+<body>
+
+<h2>Результаты анализа</h2>
+
+<h3>Размер датасета:</h3>
+<p>{{ shape }}</p>
+
+<h3>Типы данных:</h3>
+<ul>
+{% for key, val in dtypes.items %}
+    <li>{{ key }} — {{ val }}</li>
+{% endfor %}
+</ul>
+
+<h3>Describe:</h3>
+{{ describe|safe }}
+
+<h3>Таблица данных (первые 50 строк):</h3>
+{{ table|safe }}
+
+<hr>
+
+{% if intensity_chart %}
+<h3>Распределение интенсивности</h3>
+<img src="{{ intensity_chart }}">
+{% endif %}
+
+{% if sleep_group_chart %}
+<h3>Распределение групп сна</h3>
+<img src="{{ sleep_group_chart }}">
+{% endif %}
+
+{% if pulse_by_sleep %}
+<h3>Пульс по группам сна</h3>
+<img src="{{ pulse_by_sleep }}">
+{% endif %}
+
+{% if sleep_eff %}
+<h3>Эффективность тренировок по часам сна</h3>
+<img src="{{ sleep_eff }}">
+{% endif %}
+
+</body>
+</html>

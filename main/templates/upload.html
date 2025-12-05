@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Загрузка CSV</title>
+</head>
+<body>
+<h2>Загрузите CSV</h2>
+
+<form action="/analyze/" method="POST" enctype="multipart/form-data">
+    {% csrf_token %}
+    <input type="file" name="file" accept=".csv">
+    <button type="submit">Анализировать</button>
+</form>
+
+</body>
+</html>
